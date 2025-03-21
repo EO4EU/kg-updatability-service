@@ -1,0 +1,80 @@
+default_context:
+  chart_name: "kg-updatability-service"
+  chart_namespace: "kg-web-proto"
+  chart_version: "0.1.4"
+  need_dep_chart: "no"
+  include_deployment: "yes"
+  include_database: "no"
+  deployment_image_repo: "registry.apps.eo4eu.eu/eo4eu/eo4eu-knowledge-graph/kg-updatability-service"
+  deployment_image_tag: "e92a5ab54513959e801698db2a9318210f0ebe2f"
+  deployment_image_pull_policy: "Always"
+  deployment_vault_secret: "kg-updatability-secrets"
+  deployment_image_secret: "kg-updatability-registry"
+  deployment_app: "kg-updatability-service"
+  deployment_environment_label: "production"
+  deployment_service_label: "Knowledge_Graph"
+  deployment_component_label: "kg-updatability-service"
+  include_liveness_probe: "yes"
+  include_readiness_probe: "yes"
+  include_persistent_volume_claim: "no"
+  include_ingress: "no"
+  include_configmap: "no"
+  include_role: "no"
+  include_role_binding: "no"
+  include_service_account: "no"
+  include_service: "yes"
+  include_external_vault_secret: "yes"
+  external_vault_secret_data:
+    "data": [
+      {
+        secret_key: "KG_S3_AccessKey",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-knowledge-graph/kg-web-proto",
+        vault_secret_property: "s3_access_key"
+      },
+      {
+        secret_key: "KG_S3_SecretKey",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-knowledge-graph/kg-web-proto",
+        vault_secret_property: "s3_secret_key"
+      },
+      {
+        secret_key: "KG_S3_Endpoint",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-knowledge-graph/kg-web-proto",
+        vault_secret_property: "s3_endpoint"
+      },
+      {
+        secret_key: "KG_S3_BucketName",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-knowledge-graph/kg-web-proto",
+        vault_secret_property: "s3_bucket"
+      },
+      {
+        secret_key: "KG_S3_ForcePathStyle",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-knowledge-graph/kg-web-proto",
+        vault_secret_property: "s3_path_style"
+      },
+      {
+        secret_key: "KG_PROTO_ADAM_ENDPOINT_URL",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-knowledge-graph/kg-web-proto",
+        vault_secret_property: "KG_PROTO_ADAM_ENDPOINT_URL"
+      },
+      {
+        secret_key: "KG_DEV",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-knowledge-graph/kg-web-proto",
+        vault_secret_property: "KG_DEV"
+      },
+      {
+        secret_key: "KG_SEARCH_ENGINE_ENDPOINT_INTERNAL",
+        vault_secret_key: "eo4eu-cicd/mixed_credentials/eo4eu-knowledge-graph/kg-web-proto",
+        vault_secret_property: "KG_SEARCH_ENGINE_ENDPOINT_INTERNAL"
+      }
+    ]
+  include_external_registry_secret: "yes"
+  external_registry_secret_name: "kg-updatability-registry"
+  k8s_registry_secret_name: "kg-updatability-registry"
+  external_registry_secret_data:
+    "data": [
+      {
+        secret_key: "dockerconfigjson",
+        vault_secret_key: "eo4eu-cicd/registry_pull_secret/eo4eu-knowledge-graph/kg-updatability-service",
+        vault_secret_property: ".dockerconfigjson"
+      }
+    ]
